@@ -1,3 +1,5 @@
+export const studentBooksUrl = 'https://taiwan-student-books-gybk.olivia-0311.chatgpt.site';
+
 export const site = {
   name: '차곡차곡 중국어 교실',
   description: '중국어 수업과 학생 활동, 국제교류의 경험을 모으고 읽고 쓰며 다음 수업을 준비하는 공간입니다.',
@@ -50,6 +52,7 @@ export const classroomSections: ClassroomSection[] = [
 ];
 
 export const homeFolders = [
+  { href: studentBooksUrl, title: '학생 작품 책장', description: '학생이 만든 대만 실용서를 읽고 음원·영상을 만나요', meta: '학번·테마별로 펼쳐보기', icon: 'reading' },
   { href: '/bilingual', title: '이중언어교육', description: '이중언어 교재 공동 개발과 배움의 기록', meta: '두 언어로 함께 배우기', icon: 'lessons' },
   { href: '/lessons', title: '중국어 수업', description: '언어 수업 · 문화 수업 · 고전 한 문장', meta: '배움의 자료실', icon: 'lessons' },
   { href: '/activities', title: '학생 활동', description: '함께한 활동과 프로젝트의 과정', meta: '함께 만드는 교실', icon: 'activities' },
