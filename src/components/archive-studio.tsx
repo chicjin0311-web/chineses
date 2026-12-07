@@ -154,16 +154,32 @@ export function ArchiveStudio({ records, initialSlug }: { records: StudioRecord[
               {isJournal ? '활동일 (선택)' : '수업일 (선택)'}
               <input type="date" value={d.lessonDate} onChange={event => {
                 const lessonDate = event.target.value;
-                edit(lessonDate ? { lessonDate, year: lessonDate.slice(0, 4) } : { lessonDate });
+                edit(lessonDate ? { lessonDate, year: lessonDate.slice(0, 4), period: undefined } : { lessonDate });
               }} disabled={busy} />
             </label>
             <label>
               {isJournal ? '활동 연도' : '수업 연도'}
               <input inputMode="numeric" placeholder="미확인 시 빈칸" maxLength={4} value={d.year} onChange={event => {
                 const year = event.target.value;
-                edit(year ? { year } : { year, semester: '', lessonDate: '' });
+                edit(year ? { year } : { year, semester: '', lessonDate: '', period: undefined });
               }} disabled={busy} />
             </label>
+            {isJournal && (
+              <>
+                <label>
+                  기간 시작 (선택)
+                  <input value={d.period?.start ?? ''} maxLength={10} placeholder="2026-08 또는 2026-08-10" disabled={busy} onChange={event => {
+                    const start = event.target.value;
+                    edit({ period: start ? { start, end: d.period?.end } : undefined, ...(start ? { lessonDate: '' } : {}), ...(/^20\d{2}-/.test(start) ? { year: start.slice(0, 4) } : {}) });
+                  }} />
+                </label>
+                <label>
+                  기간 끝 (선택)
+                  <input value={d.period?.end ?? ''} maxLength={10} placeholder="시작과 같은 형식" disabled={busy || !d.period?.start}
+                    onChange={event => edit({ period: { start: d.period?.start ?? '', end: event.target.value } })} />
+                </label>
+              </>
+            )}
             <label>
               학기
               <select value={d.semester} onChange={event => edit({ semester: event.target.value })} disabled={busy || !d.year}>

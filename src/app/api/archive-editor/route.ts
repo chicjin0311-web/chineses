@@ -1,6 +1,6 @@
 import {ApiError,apiError,privateJson,readJson,requireEditor} from '@/lib/api-auth';
 import {archiveKinds,staticArchiveDocuments,type ArchiveDocument,type ArchiveKind} from '@/lib/archive-catalog';
-import {isJournalSlug,isJournalTopic,journalKind,journalPath} from '@/lib/journal';
+import {isJournalPeriodDate,isJournalSlug,isJournalTopic,journalKind,journalPath} from '@/lib/journal';
 import {validAssetId} from '@/lib/archive-assets';
 
 function validate(value:unknown,publish:boolean):ArchiveDocument{
@@ -22,6 +22,15 @@ function validate(value:unknown,publish:boolean):ArchiveDocument{
  if(journal){
   if(!isJournalTopic(v.journalTopic))throw new ApiError('교직 일지 분류를 선택해 주세요.');
   document.journalTopic=v.journalTopic;
+  if(v.period!==undefined){
+   if(!v.period||typeof v.period!=='object'||Array.isArray(v.period))throw new ApiError('활동 기간을 확인해 주세요.');
+   const {start,end}=v.period as Record<string,unknown>;
+   if(typeof start!=='string'||(end!==undefined&&typeof end!=='string'))throw new ApiError('활동 기간을 확인해 주세요.');
+   if(start||end){
+    if(lessonDate||!isJournalPeriodDate(start)||start.slice(0,4)!==year||end&&(end.length!==start.length||!isJournalPeriodDate(end)||end<start))throw new ApiError('활동일이나 기간 중 하나를 입력해 주세요. 기간은 연도와 날짜 형식이 맞아야 합니다.');
+    document.period={start,...(end?{end}:{})};
+   }
+  }
   if(v.journalTopic==='수업'){
    const standards=v.standards===undefined?'':str('standards',6000);
    if(publish&&!standards)throw new ApiError('수업 글을 공개하려면 성취기준과의 연결을 입력해 주세요.');
