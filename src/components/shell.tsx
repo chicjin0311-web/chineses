@@ -4,6 +4,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useRef, useState } from 'react';
 import { BookOpen, BookMarked, House, Shapes, FolderOpen, Search, ArrowUpRight, Bookmark, X, NotebookPen, ChevronRight, Globe2, LibraryBig, Menu, FilePenLine } from 'lucide-react';
 import { site, classroomSections, studentBooksUrl } from '@/lib/site';
+import { journalKind, journalPath } from '@/lib/journal';
 
 const links = [
   { href: '/', name: '전체 폴더', icon: House },
@@ -13,6 +14,7 @@ const links = [
   { href: studentBooksUrl, name: '학생 작품 책장', icon: BookMarked },
   { href: '/bilingual', name: '이중언어교육', icon: BookOpen },
   { href: '/reading', name: '독서록', icon: BookMarked },
+  { href: journalPath, name: journalKind, icon: NotebookPen },
   { href: '/diary', name: '일기', icon: NotebookPen },
   { href: '/research', name: '수업 연구 노트', icon: LibraryBig },
 ];

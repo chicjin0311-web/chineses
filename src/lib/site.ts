@@ -1,3 +1,5 @@
+import { journalKind, journalPath } from './journal';
+
 export const studentBooksUrl = 'https://taiwan-student-books-gybk.olivia-0311.chatgpt.site';
 
 export const site = {
@@ -58,6 +60,7 @@ export const homeFolders = [
   { href: '/activities', title: '학생 활동', description: '함께한 활동과 프로젝트의 과정', meta: '함께 만드는 교실', icon: 'activities' },
   { href: '/exchange', title: '국제교류', description: '학교별로 이어지는 만남과 배움의 기록', meta: '서로의 세상을 만나요', icon: 'exchange' },
   { href: '/reading', title: '독서록', description: '책에서 만난 문장과 나의 생각', meta: '읽고 생각하기', icon: 'reading' },
+  { href: journalPath, title: journalKind, description: '학교생활과 업무, 학생들과 함께한 수업 기록', meta: '날짜별로 읽기', icon: 'diary' },
   { href: '/diary', title: '일기', description: '기억하고 싶은 하루의 장면들', meta: '일상의 기록', icon: 'diary' },
   { href: '/research', title: '수업 연구 노트', description: '자료 정리 → 수업 성찰 → 새 수업안', meta: '다음 수업을 준비해요', icon: 'research' },
 ] as const;

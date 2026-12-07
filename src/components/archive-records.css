@@ -56,6 +56,7 @@
 .archive-tags { display:flex; gap:7px; flex-wrap:wrap; }
 .archive-tags span { font-size:12px; padding:4px 9px; border-radius:20px; background:var(--surface-raised); }
 .archive-body { overflow-wrap:anywhere; }
+.archive-body a { text-decoration: underline; text-underline-offset: .15em; }
 .archive-body h2 { margin-top:34px; }
 .archive-body .rubric-table td:last-child { white-space:normal; text-align:left; }
 .archive-studio { max-width:1080px; }

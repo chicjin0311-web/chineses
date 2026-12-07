@@ -1,0 +1,24 @@
+.journal-page { max-width: 950px; }
+.journal-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+.journal-list {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  margin: 1.75rem 0 0;
+  list-style: none;
+}
+.journal-list article {
+  padding: clamp(1rem, 4vw, 1.65rem);
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--surface);
+}
+.journal-list h2 { margin: .45rem 0; font-size: clamp(1.25rem, 3vw, 1.55rem); }
+.journal-list article > p:last-child { margin: .45rem 0 0; color: var(--muted); line-height: 1.7; }
+.journal-list h2 a:hover { text-decoration: underline; }
