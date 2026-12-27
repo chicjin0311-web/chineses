@@ -1,0 +1,67 @@
+.healing {
+  --page: #f4f2f9;
+  --ink: #29254d;
+  --muted: #534f70;
+  --deep: #302951;
+  --lime: #f7e5a4;
+  --accent: #594689;
+  --line: #ded8ec;
+  background: radial-gradient(ellipse at top left, #e7dff3, transparent 48%), var(--page);
+}
+.healing h1 em { color: var(--accent); }
+.healing :focus-visible { outline-color: #674f9e; }
+.healing .quiz :focus-visible { outline-color: var(--lime); }
+.healing .shell { padding-top: clamp(22px, 4vw, 54px); }
+.back { color: var(--accent); font-size: .94rem; font-weight: 750; text-underline-offset: 4px; }
+.healing .intro { margin: 0 0 22px; }
+.song-panel {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, .48fr); align-items: start;
+  gap: 18px; padding: clamp(17px, 2vw, 24px); margin-bottom: 18px;
+  border: 1px solid var(--line); background: #fff; border-radius: 17px;
+}
+.song-panel h2 { margin-bottom: 5px; font-size: 1.12rem; }
+.song-panel p, .song-file label { font-size: .93rem; line-height: 1.55; color: var(--muted); }
+.song-panel cite { font-style: normal; font-weight: 700; }
+.song-file { background: #f5f1fa; border: 1px solid var(--line); border-radius: 10px; padding: 10px 13px; }
+.song-file summary { cursor: pointer; font-weight: 720; font-size: .91rem; color: var(--accent); }
+.song-file label { display: block; margin: 9px 0 5px; }
+.song-file input { max-width: 100%; font-size: .85rem; }
+.song-file p { margin-top: 6px; font-size: .81rem; }
+.healing-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: stretch; gap: 18px; }
+.healing .practice { border-color: var(--line); }
+.healing .quiz .listen { min-height: 121px; }
+.healing .quiz .question-type, .healing #quiz-count { color: #eee7ff; }
+.healing progress, .healing progress::-webkit-progress-bar { background: #51466d; }
+.healing :is(.choices button, .feedback) { background: #423761; border-color: #8776a8; }
+.healing .choices button:hover:not(:disabled) { background: #554775; }
+.healing .choices button[disabled]:not([data-result]) { color: #ddd1ef; border-color: #8776a8; }
+.healing .choices button[data-result="right"] { background: #514262; }
+.healing .choices button[data-result="wrong"] { background: #5d3a55; }
+.healing .choices button span { display: block; color: inherit; }
+.healing .choices .pinyin { font-size: 1.45rem; font-weight: 780; line-height: 1.15; }
+.healing .choices .hanzi { font-size: 1.01rem; margin-top: 3px; }
+.healing .listen-button, .healing .next-button { color: #32264e; }
+.healing .quiz .text-button { color: #f2eefa; }
+.healing .model { background: #f4f0fa; border-color: #ddd3eb; }
+.healing .model-lines li { border-color: #ddd3eb; }
+.healing .pinyin { color: #594689; font-size: 1.03rem; font-weight: 680; }
+.meaning { margin-top: 2px; color: var(--muted); line-height: 1.4; font-size: .87rem; word-break: keep-all; }
+.healing mark { background: #f6e6ac; color: #39274f; padding: 0 .13em; border-radius: 4px; }
+.healing .pace-control label:has(input:checked) { background: #e6dcf3; color: #493873; }
+.healing .model-button { background: #594689; }
+.healing .model-button:hover:not(:disabled) { background: #473675; }
+.healing :is(.line-play, .record-button) { background: #f8f6fb; border-color: #bbafd3; color: #48366e; }
+.healing :is(.line-play, .record-button):hover:not(:disabled),
+.healing .line-play[data-heard] { background: #eae2f5; }
+.healing .record-button[data-recording] { background: #fff0ed; color: #752820; border-color: #923e35; }
+.healing .takes { margin-top: 0; }
+.healing .take-head p { min-height: 0; }
+.transfer-card { border-radius: 12px; background: #f4f0fa; margin: 14px 0 12px; padding: 13px 16px; }
+.transfer-instruction { color: var(--muted); line-height: 1.55; word-break: keep-all; }
+.review fieldset { margin-top: 12px; }
+.review .reflection label { display: flex; align-items: center; flex-wrap: wrap; min-height: 32px; }
+.healing .model-help:empty { display: none; }
+.noscript { margin: 12px 0; }
+@media (max-width: 750px) {
+  .healing-grid, .song-panel { grid-template-columns: minmax(0, 1fr); }
+}

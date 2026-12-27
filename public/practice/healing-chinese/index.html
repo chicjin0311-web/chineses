@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#29254d">
+  <title>힐링중국어 · OST 발음 연습 | 차곡차곡 중국어 교실</title>
+  <link rel="stylesheet" href="../14-40-44/style.css?v=5">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body class="healing">
+  <main class="shell">
+    <header class="intro">
+      <a class="back" href="/lessons/language">← 언어 수업으로</a>
+      <h1>힐링중국어 <em>OST 발음 연습</em></h1>
+      <p>노래에서 들은 중국어를 평소 말할 때는 어떻게 소리 내야 할까요?</p>
+    </header>
+
+    <section class="song-panel" aria-labelledby="song-title">
+      <div>
+        <h2 id="song-title">노래로 시작하기</h2>
+        <p>《致我们单纯的小美好》 OST <cite lang="zh-Hans">我多喜欢你，你会知道</cite></p>
+        <p>1절에서 노래가 시작되는 부분부터 <strong>첫 두 구절</strong>을 들어요. 제목에 나오는 <b lang="zh-Latn-pinyin">xǐ</b>와 <b lang="zh-Latn-pinyin">zhī</b>의 첫소리를 떠올려 보세요.</p>
+      </div>
+      <details class="song-file">
+        <summary>준비한 1절 음원 열기</summary>
+        <label for="song-file">수업에서 사용할 음원 파일을 선택하세요.</label>
+        <input id="song-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg">
+        <p>선택한 파일은 이 브라우저에서만 재생돼요.</p>
+        <audio id="song-player" controls preload="metadata" aria-label="선택한 OST 음원 재생" hidden></audio>
+      </details>
+    </section>
+
+    <noscript><p class="noscript">소리를 듣고 녹음하려면 브라우저에서 자바스크립트를 허용해 주세요.</p></noscript>
+    <div class="healing-grid">
+      <section class="panel quiz" aria-labelledby="quiz-title">
+        <div class="section-head">
+          <h2 id="quiz-title">1. 듣고 고르기</h2>
+          <span id="quiz-count">1 / 4</span>
+        </div>
+        <progress id="progress" value="0" max="4" aria-label="듣기 풀이 진행률"></progress>
+        <div class="listen">
+          <p id="question-type" class="question-type">첫소리 듣기 · x / zh</p>
+          <button id="listen" class="action listen-button" type="button"><span class="play" aria-hidden="true"></span><span data-label>소리 듣기</span></button>
+        </div>
+        <div id="choices" class="choices" aria-label="들은 소리 고르기">
+          <button type="button" disabled><span class="pinyin" lang="zh-Latn-pinyin"></span><span class="hanzi" lang="zh-Hans"></span></button>
+          <button type="button" disabled><span class="pinyin" lang="zh-Latn-pinyin"></span><span class="hanzi" lang="zh-Hans"></span></button>
+        </div>
+        <div id="quiz-feedback" class="feedback" role="status">소리를 들은 뒤 병음을 골라 보세요.</div>
+        <div class="quiz-footer">
+          <button id="reset-quiz" class="text-button" type="button">다시 풀기</button>
+          <button id="next" class="action next-button" type="button" hidden>다음 문제</button>
+        </div>
+      </section>
+
+      <section class="panel practice" aria-labelledby="model-title">
+        <div class="section-head"><h2 id="model-title">2. 모범 발음 듣기</h2></div>
+        <div class="model">
+          <div class="model-top">
+            <div><h3>좋아하는 것 말하기</h3><p class="voice-note">표준 중국어 합성 음성 · 수업용 예문</p></div>
+            <button class="action model-button" type="button" data-clip="model"><span class="play" aria-hidden="true"></span><span data-label>두 문장 이어 듣기</span></button>
+          </div>
+          <fieldset class="pace-control">
+            <legend>듣기 속도</legend>
+            <label><input type="radio" name="pace" value="1" checked> 기본</label>
+            <label><input type="radio" name="pace" value="0.8"> 천천히</label>
+          </fieldset>
+          <ul class="model-lines">
+            <li>
+              <div>
+                <p class="pinyin" lang="zh-Latn-pinyin">Tā <mark>xǐ</mark>huan tīng gē.</p>
+                <p class="hanzi" lang="zh-Hans">她喜欢听歌。</p>
+                <p class="meaning">그녀는 노래 듣기를 좋아해요.</p>
+              </div>
+              <button class="action line-play" type="button" data-clip="line-music" aria-label="첫째 문장 듣기"><span class="play" aria-hidden="true"></span><span data-label>한 줄 듣기</span></button>
+            </li>
+            <li>
+              <div>
+                <p class="pinyin" lang="zh-Latn-pinyin">Nǐ <mark>zhī</mark>dào ma?</p>
+                <p class="hanzi" lang="zh-Hans">你知道吗？</p>
+                <p class="meaning">너는 알고 있니?</p>
+              </div>
+              <button class="action line-play" type="button" data-clip="line-question" aria-label="둘째 문장 듣기"><span class="play" aria-hidden="true"></span><span data-label>한 줄 듣기</span></button>
+            </li>
+          </ul>
+        </div>
+        <p class="model-help">한 문장씩 끝까지 듣고 따라 읽어요. <b lang="zh-Latn-pinyin">xǐ</b>와 <b lang="zh-Latn-pinyin">zhī</b>의 첫소리에 귀 기울여 보세요.</p>
+        <p id="model-status" class="model-help" role="status"></p>
+      </section>
+
+      <section class="panel practice" aria-labelledby="record-title">
+        <div class="section-head"><h2 id="record-title">3. 두 번 녹음해 비교하기</h2></div>
+        <div class="takes">
+          <div class="take">
+            <div class="take-head"><h3>첫 녹음</h3><p>위 두 문장을 이어 읽고 내 발음을 들어요.</p></div>
+            <button id="record-1" class="action record-button" type="button" disabled>첫 녹음 시작</button>
+            <audio id="take-1" controls preload="metadata" aria-label="첫 녹음 재생" hidden></audio>
+          </div>
+          <div class="take">
+            <div class="take-head"><h3>두 번째 녹음</h3><p>고칠 점 하나를 골라 같은 문장을 다시 읽어요.</p></div>
+            <button id="record-2" class="action record-button" type="button" disabled>두 번째 녹음 시작</button>
+            <audio id="take-2" controls preload="metadata" aria-label="두 번째 녹음 재생" hidden></audio>
+          </div>
+        </div>
+        <p id="record-status" class="record-status" role="status">모범 발음 두 문장을 끝까지 들으면 녹음할 수 있어요.</p>
+        <fieldset id="reflection" class="reflection" disabled>
+          <legend>내가 다시 들어 본 부분</legend>
+          <label><input type="radio" name="focus" value="initial"> 첫소리 <b lang="zh-Latn-pinyin">x / zh</b></label>
+          <label><input type="radio" name="focus" value="tone"> 성조</label>
+          <label><input type="radio" name="focus" value="flow"> 문장 읽는 흐름</label>
+        </fieldset>
+        <p class="privacy">녹음은 이 탭에서만 들을 수 있어요.</p>
+      </section>
+
+      <section class="panel practice" aria-labelledby="transfer-title">
+        <div class="section-head"><h2 id="transfer-title">4. 새 문장 읽기</h2></div>
+        <p class="transfer-instruction">모범 발음 없이 먼저 읽어요. 첫소리와 성조가 표시된 부분에 유의하세요.</p>
+        <div class="transfer-card">
+          <p class="pinyin" lang="zh-Latn-pinyin">Tā <mark>zhù</mark> zài <mark>xuéxiào</mark> pángbiān.</p>
+          <p class="hanzi" lang="zh-Hans">她住在学校旁边。</p>
+          <p class="meaning">그녀는 학교 옆에 살아요.</p>
+        </div>
+        <button id="transfer-ready" class="action line-play" type="button" aria-controls="transfer-review">한 번 읽었어요</button>
+        <div id="transfer-review" class="review" hidden>
+          <button class="action model-button" type="button" data-clip="transfer"><span class="play" aria-hidden="true"></span><span data-label>모범 발음과 비교하기</span></button>
+          <fieldset class="reflection">
+            <legend>들으면서 확인해요</legend>
+            <label><input type="checkbox"> <span lang="zh-Latn-pinyin">zhù</span>와 <span lang="zh-Latn-pinyin">xué</span>의 첫소리를 구별했어요.</label>
+            <label><input type="checkbox"> <span lang="zh-Latn-pinyin">xué</span>는 올리고 <span lang="zh-Latn-pinyin">xiào</span>는 내렸어요.</label>
+          </fieldset>
+          <p id="transfer-status" class="model-help" role="status"></p>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

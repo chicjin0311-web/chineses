@@ -37,6 +37,11 @@ export async function SectionPage({ section }: { section: ClassroomSection }) {
         14·40·44 잰말놀이 발음 연습 <ArrowRight size={16} aria-hidden="true" />
       </a>
     </p>}
+    {section.kind === 'language' && <p>
+      <a className="button soft" href="/practice/healing-chinese/index.html">
+        힐링중국어 · OST 발음 연습 <ArrowRight size={16} aria-hidden="true" />
+      </a>
+    </p>}
 
     {children && <>
       <div className={`collection-grid ${children.length === 3 ? 'three' : ''}`}>{children.map((item, index) => <FolderCard key={item.id} href={item.href} title={item.title} description={item.description} meta={section.path === 'research' ? `0${index + 1}` : section.title} heading="h2" />)}</div>
