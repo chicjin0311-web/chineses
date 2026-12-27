@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#29254d">
   <title>힐링중국어 · OST 발음 연습 | 차곡차곡 중국어 교실</title>
   <link rel="stylesheet" href="../14-40-44/style.css?v=5">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="app.js"></script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <script defer src="app.js?v=2"></script>
+  <script defer src="verse.js?v=2"></script>
 </head>
 <body class="healing">
   <main class="shell">
@@ -21,7 +22,7 @@
       <div>
         <h2 id="song-title">노래로 시작하기</h2>
         <p>《致我们单纯的小美好》 OST <cite lang="zh-Hans">我多喜欢你，你会知道</cite></p>
-        <p>1절에서 노래가 시작되는 부분부터 <strong>첫 두 구절</strong>을 들어요. 제목에 나오는 <b lang="zh-Latn-pinyin">xǐ</b>와 <b lang="zh-Latn-pinyin">zhī</b>의 첫소리를 떠올려 보세요.</p>
+        <p><strong>1절을 먼저 들어요.</strong> 어떤 마음을 전하는 노래인지 생각하고, 아래에서 뜻과 소리를 살펴보세요.</p>
       </div>
       <details class="song-file">
         <summary>준비한 1절 음원 열기</summary>
@@ -29,6 +30,35 @@
         <input id="song-file" type="file" accept="audio/*,.mp3,.wav,.m4a,.ogg">
         <p>선택한 파일은 이 브라우저에서만 재생돼요.</p>
         <audio id="song-player" controls preload="metadata" aria-label="선택한 OST 음원 재생" hidden></audio>
+      </details>
+    </section>
+
+    <section class="panel practice verse" aria-labelledby="verse-title">
+      <h2 id="verse-title">1절 가사와 뜻</h2>
+      <p id="verse-overview" class="verse-overview">누군가를 좋아하게 된 설렘과 그 마음을 상대가 알아주길 바라는 노래예요.</p>
+      <p id="verse-empty" class="meaning">선생님이 공유한 1절 자료 링크를 열면 병음, 간화자, 한국어 뜻을 한눈에 볼 수 있어요.</p>
+      <ol id="verse-lines" class="verse-lines" hidden></ol>
+      <p id="verse-playback-hint" class="meaning" hidden>줄마다 말하듯 들어 보세요. ‘기기 낭독’은 휴대폰에 있는 중국어 음성을 사용해요.</p>
+      <p id="verse-feedback" class="model-help" role="status"></p>
+      <details id="verse-editor" class="verse-editor">
+        <summary>교사용 1절 자료 입력</summary>
+        <form id="verse-form">
+          <label for="verse-summary">곡 전체의 뜻 <span>(선택)</span></label>
+          <textarea id="verse-summary" rows="2" maxlength="500" placeholder="학생이 이해하기 쉬운 한국어로 곡의 뜻을 써 주세요."></textarea>
+          <label for="verse-paste">1절 한 줄씩 붙여 넣기</label>
+          <p id="verse-format" class="meaning">각 줄에 병음, 간화자, 한국어 뜻을 순서대로 넣고 <code>|</code> 또는 탭으로 구분해 주세요. 줄별 말하기 음원 주소가 있으면 네 번째 칸에 넣을 수 있어요.</p>
+          <textarea id="verse-paste" rows="5" maxlength="18000" required aria-describedby="verse-format" placeholder="예문: Tā xǐhuan tīng gē. | 她喜欢听歌。 | 그녀는 노래 듣기를 좋아해요."></textarea>
+          <button type="submit" class="action model-button">자료 적용하기</button>
+          <div id="verse-share-tools" class="verse-share-tools" hidden>
+            <label for="verse-share">학생용 링크</label>
+            <p class="meaning">링크에 입력한 문구가 들어가요. 학생이 열면 1절 전체와 뜻이 표시됩니다.</p>
+            <div class="verse-share-row">
+              <input id="verse-share" type="text" readonly>
+              <button id="verse-copy" type="button" class="action line-play">링크 복사</button>
+            </div>
+          </div>
+          <p id="verse-teacher-status" class="model-help" role="status"></p>
+        </form>
       </details>
     </section>
 

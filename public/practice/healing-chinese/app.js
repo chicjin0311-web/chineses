@@ -173,11 +173,21 @@ function stopClip() {
 }
 
 function pauseOtherAudio(except) {
+  window.dispatchEvent(new Event("healing:verse-stop"));
   if (songPlayer !== except) songPlayer.pause();
   for (const take of takes) {
     if (take.audio !== except) take.audio.pause();
   }
 }
+
+window.addEventListener("healing:verse-play", event => {
+  if (capture) {
+    event.preventDefault();
+    return;
+  }
+  stopClip();
+  pauseOtherAudio();
+});
 
 async function playClip(key, kind, button) {
   if (capture) return;

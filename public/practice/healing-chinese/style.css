@@ -62,6 +62,31 @@
 .review .reflection label { display: flex; align-items: center; flex-wrap: wrap; min-height: 32px; }
 .healing .model-help:empty { display: none; }
 .noscript { margin: 12px 0; }
+.verse { margin-bottom: 18px; }
+.verse-overview { margin: 7px 0 10px; line-height: 1.55; }
+.verse-lines { list-style: decimal; margin: 14px 0 10px; padding-left: 1.45rem; }
+.verse-lines li { padding: 11px 0 13px; border-top: 1px solid var(--line); }
+.verse-lines li::marker { color: var(--muted); font-weight: 650; }
+.verse-lines li > div { display: inline-block; width: calc(100% - 110px); vertical-align: middle; padding-right: 8px; }
+.verse-lines p { overflow-wrap: anywhere; }
+.verse-lines button { min-height: 44px; vertical-align: middle; }
+.verse-editor { margin-top: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+.verse-editor summary { cursor: pointer; color: var(--accent); font-weight: 700; }
+.verse-editor form { max-width: 740px; padding-top: 4px; }
+.verse-editor label { display: block; margin: 12px 0 5px; font-weight: 700; }
+.verse-editor label span { color: var(--muted); font-size: .9em; font-weight: 500; }
+.verse-editor :is(textarea, input[type="text"]) {
+  width: 100%; padding: 9px 11px; color: var(--ink); background: #fcfaff;
+  border: 1px solid #c2b5d8; border-radius: 9px; font: inherit;
+}
+.verse-editor textarea { display: block; margin: 7px 0 11px; resize: vertical; }
+.verse-share-tools { margin-top: 12px; }
+.verse-share-row { display: flex; margin-top: 6px; gap: 9px; }
+.verse-share-row input { min-width: 0; }
 @media (max-width: 750px) {
   .healing-grid, .song-panel { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 420px) {
+  .verse-lines li > div { display: block; padding: 0; width: auto; }
+  .verse-lines button { margin-top: 7px; }
 }
