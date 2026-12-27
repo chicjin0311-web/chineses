@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5efe4">
+  <meta name="description" content="그림을 한 장씩 넘겨 보며 중국어 병음과 간화자를 읽고 발음을 듣는 힐링중국어 활동.">
+  <title>문 밖에 뭐가 있을까? · 힐링중국어</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="reader">
+    <header class="intro">
+      <a class="back" href="/lessons/language">← 언어 수업</a>
+      <div class="intro-content">
+        <div>
+          <p class="series">힐링중국어 그림책 읽기</p>
+          <h1>문 밖에 뭐가 있을까?</h1>
+        </div>
+        <p class="reference">《문 밖에 사자가 있다》를 읽고 따라 말하는 수업용 문장</p>
+      </div>
+    </header>
+
+    <article aria-label="그림책 읽기" class="spread">
+      <figure class="picture">
+        <img id="illustration" src="illustrations/door.webp" width="624" height="624" alt="교실 한쪽에 닫힌 초록색 문이 있어요.">
+      </figure>
+      <div class="leaf" id="leaf">
+        <p id="page-heading" class="page-heading" hidden></p>
+        <div class="sentence" aria-live="polite" aria-atomic="true">
+          <p id="pinyin" lang="zh-Latn-pinyin">Mén wài yǒu shénme?</p>
+          <p id="hanzi" lang="zh-Hans">门外有什么？</p>
+          <p id="meaning">문 밖에 뭐가 있어요?</p>
+        </div>
+        <div class="listening">
+          <button id="play" type="button" class="listen" aria-pressed="false">
+            <span class="play-icon" aria-hidden="true"></span>
+            <span id="play-label">모범 발음 듣기</span>
+          </button>
+          <fieldset class="speed" aria-label="듣기 속도">
+            <legend>듣기 속도</legend>
+            <label><input type="radio" name="pace" value="1" checked>기본</label>
+            <label><input type="radio" name="pace" value="0.8">천천히</label>
+          </fieldset>
+        </div>
+        <p class="voice-note">표준 중국어 합성 음성</p>
+        <p id="feedback" class="message" role="status"></p>
+      </div>
+    </article>
+
+    <nav class="book-navigation" aria-label="책 페이지">
+      <button type="button" class="turn" id="previous" disabled><span aria-hidden="true">←</span> 앞쪽</button>
+      <p id="position" class="position" aria-live="polite">5쪽 중 1쪽</p>
+      <button type="button" class="turn" id="next">다음 쪽 <span aria-hidden="true">→</span></button>
+    </nav>
+
+    <footer class="reader-footer">
+      <a href="https://www.youtube.com/watch?v=Pmq4DtOM8rs" target="_blank" rel="noopener noreferrer">원작 중국어 동화 영상 보기 ↗</a>
+    </footer>
+    <noscript><p>책장을 넘기고 발음을 들으려면 자바스크립트를 허용해 주세요.</p></noscript>
+  </main>
+</body>
+</html>
