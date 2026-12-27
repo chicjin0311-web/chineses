@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="14·40·44를 듣고 구별한 다음, 한 줄씩 따라 읽고 전체를 두 번 녹음하는 3차시 연습">
+<meta name="theme-color" content="#102c2b">
+<title>14·40·44 발음 연습</title>
+<link rel="stylesheet" href="style.css?v=5">
+<script src="app.js?v=5" defer></script>
+</head>
+<body>
+<main class="shell">
+  <header class="intro">
+    <div class="eyebrow"><span></span> 중국어 3차시 · 잰말놀이</div>
+    <h1>14·40·44, <em>소리로 구별하기</em></h1>
+    <p>세 숫자를 듣고 구별해요. 한 줄씩 따라 한 다음, 세 줄을 이어 읽어요.</p>
+  </header>
+  <div class="workspace">
+    <section class="quiz panel" aria-labelledby="quiz-title">
+      <div class="section-head">
+        <h2 id="quiz-title">듣고 고르기</h2>
+        <span id="quiz-count">1 / 6</span>
+      </div>
+      <progress id="progress" value="0" max="6" aria-label="풀이 진행률"></progress>
+      <div class="listen">
+        <p id="question-type" class="question-type">14·40·44 중에서 골라요</p>
+        <div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <button id="listen" type="button" class="action listen-button"><span class="play" aria-hidden="true"></span><span id="listen-label">숫자 듣기</span></button>
+      </div>
+      <div id="choices" class="choices" data-count="3" aria-label="들은 숫자">
+        <button type="button" data-answer="14" disabled>14</button>
+        <button type="button" data-answer="40" disabled>40</button>
+        <button type="button" data-answer="44" disabled>44</button>
+      </div>
+      <div id="quiz-feedback" class="feedback" role="status" aria-live="polite">재생 버튼을 누르고, 들린 숫자를 고르세요.</div>
+      <div class="quiz-footer">
+        <button id="reset-quiz" class="text-button" type="button">처음부터</button>
+        <button id="next" class="action next-button" type="button" hidden>다음 문제</button>
+      </div>
+    </section>
+
+    <section class="practice panel" aria-labelledby="practice-title">
+      <div class="section-head">
+        <h2 id="practice-title">듣고, 두 번 녹음하기</h2>
+      </div>
+      <div class="model">
+        <div class="model-top">
+          <div>
+            <strong>한 줄씩 듣고 따라 하기</strong>
+            <p class="voice-note">문장으로 이어 읽는 중국어 합성음</p>
+          </div>
+          <button id="model-play" class="action model-button" type="button"><span class="play" aria-hidden="true"></span><span id="model-label">전체 듣기</span></button>
+        </div>
+        <fieldset class="pace-control">
+          <legend>따라 읽기 속도</legend>
+          <label><input type="radio" name="practice-pace" value="1" checked> 기본</label>
+          <label><input type="radio" name="practice-pace" value="0.8"> 천천히</label>
+        </fieldset>
+        <ol class="model-lines">
+          <li>
+            <div>
+              <p class="pinyin" lang="zh-Latn">Shísì shì shísì.</p>
+              <p class="hanzi" lang="zh-CN">十四是十四。</p>
+            </div>
+            <button class="action line-play" type="button" data-line="14"><span class="play" aria-hidden="true"></span><span>한 줄 듣기</span></button>
+          </li>
+          <li>
+            <div>
+              <p class="pinyin" lang="zh-Latn">Sìshí shì sìshí.</p>
+              <p class="hanzi" lang="zh-CN">四十是四十。</p>
+            </div>
+            <button class="action line-play" type="button" data-line="40"><span class="play" aria-hidden="true"></span><span>한 줄 듣기</span></button>
+          </li>
+          <li>
+            <div>
+              <p class="pinyin" lang="zh-Latn">Sìshísì shì sìshísì.</p>
+              <p class="hanzi" lang="zh-CN">四十四是四十四。</p>
+            </div>
+            <button class="action line-play" type="button" data-line="44"><span class="play" aria-hidden="true"></span><span>한 줄 듣기</span></button>
+          </li>
+        </ol>
+        <p class="model-help"><b lang="zh-Latn">sì</b>는 내려가고, <b lang="zh-Latn">shí</b>는 올라가요. 줄마다 들은 뒤 소리 내어 따라 읽어요.</p>
+      </div>
+      <div class="takes">
+        <article class="take">
+          <div class="take-head"><h3>첫 번째 녹음</h3><p>세 줄을 이어서 읽어요.</p></div>
+          <button id="record-1" class="action record-button" type="button" disabled>첫 번째 녹음 시작</button>
+          <audio id="take-1" controls preload="metadata" aria-label="첫 번째 녹음 재생" hidden></audio>
+        </article>
+        <article class="take">
+          <div class="take-head"><h3>두 번째 녹음</h3><p>고칠 점 하나를 정해 다시 읽어요.</p></div>
+          <button id="record-2" class="action record-button" type="button" disabled>두 번째 녹음 시작</button>
+          <audio id="take-2" controls preload="metadata" aria-label="두 번째 녹음 재생" hidden></audio>
+        </article>
+      </div>
+      <p id="record-status" class="record-status" role="status" aria-live="polite">세 줄을 각각 끝까지 들으면 녹음할 수 있어요.</p>
+      <fieldset class="reflection" id="reflection" disabled>
+        <legend>두 녹음에서 무엇을 비교했나요?</legend>
+        <label><input type="radio" name="focus" value="initial"> 첫소리 <b lang="zh-Latn">s / sh</b></label>
+        <label><input type="radio" name="focus" value="tone"> 성조 <b>4성 / 2성</b></label>
+        <label><input type="radio" name="focus" value="order"> 숫자 소리 순서</label>
+      </fieldset>
+      <p class="privacy">녹음은 이 탭 안에서만 재생돼요. 페이지를 닫으면 지워져요.</p>
+    </section>
+  </div>
+  <details class="audio-sources">
+    <summary>발음 자료 출처</summary>
+    <p>듣기 문제의 숫자는 미국 외교연수원 FSI의 <a href="https://fsi-languages.yojik.eu/languages/FSI/fsi-chinese-mandarin.html">표준 중국어 숫자 교재</a>에서 14·40·44가 발화된 구간을 잘라 썼어요.</p>
+    <p>퀴즈는 숫자별 말소리의 길이와 앞뒤 여백을 조정했어요. 따라 읽기는 세 문장을 한 번에 생성한 중국어 합성 음원이에요.</p>
+  </details>
+</main>
+</body>
+</html>
